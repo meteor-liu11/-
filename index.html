@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <!-- 适配手机，扫码打开也友好 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>身份选择-进入专属问卷</title>
+    <style>
+        /* 简单美化，手机/电脑都清晰 */
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{padding:30px;font-family:微软雅黑;font-size:16px;background:#f5f5f5;}
+        .container{max-width:500px;margin:0 auto;background:white;padding:40px;border-radius:10px;box-shadow:0 2px 10px #eee;}
+        h3{text-align:center;color:#333;margin-bottom:30px;}
+        select{width:100%;padding:12px 15px;font-size:16px;border:1px solid #ddd;border-radius:6px;margin-bottom:20px;outline:none;}
+        button{width:100%;padding:12px;background:#007bff;color:white;border:none;border-radius:6px;font-size:16px;cursor:pointer;}
+        button:hover{background:#0056b3;}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h3>请选择你的身份</h3>
+        <select id="roleSelect">
+            <option value="">-- 请选择你的身份 --</option>
+            <!-- 下面是身份选项，改链接就行，要加身份就复制<option>这行 -->
+            <option value="https://v.wjx.cn/vm/OpJPPNU.aspx# ">创业园/孵化器运营管理者</option>
+            <option value="https://v.wjx.cn/vm/repAqLI.aspx# ">已入驻创业园的创业者 </option>
+            <option value="https://v.wjx.cn/vm/YfRV4TW.aspx# ">未入驻任何创业园的创业者</option>
+        </select>
+        <button onclick="goSurvey()">进入专属问卷</button>
+    </div>
+
+    <script>
+        // 跳转逻辑，不用改
+        function goSurvey() {
+            const select = document.getElementById('roleSelect');
+            const targetUrl = select.value;
+            if (targetUrl) {
+                // 新窗口打开问卷，不关掉身份页
+                window.open(targetUrl, '_blank');
+            } else {
+                alert('请先选择你的身份哦！');
+            }
+        }
+    </script>
+</body>
+</html>
